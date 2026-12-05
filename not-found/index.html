@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#000000" />
+    <title>This page went under · Loyal Primus</title>
+    <meta
+      name="description"
+      content="This page has drifted into deeper waters. Find your way back to Loyal Primus."
+    />
+    <link rel="icon" href="./assets/loyal-primus-favicon.png" />
+    <link rel="preload" as="image" href="./assets/globe-turquoise.webp" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="ocean-page">
+      <header class="header">
+        <a
+          class="brand"
+          href="https://loyalprimusmarkets.com/"
+          aria-label="Loyal Primus homepage"
+          ><img
+            src="./assets/loyal-primus-logo.svg"
+            alt="Loyal Primus"
+            width="253"
+            height="21"
+        /></a>
+        <a
+          class="support-link"
+          aria-label="Contact Loyal Primus support"
+          href="https://loyalprimusmarkets.com/contact-us/"
+          ><span>Help & contact</span
+          ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M5 12a7 7 0 0 1 14 0m-14 0v5a2 2 0 0 0 2 2h1v-7H5Zm14 0v5a2 2 0 0 1-2 2h-1v-7h3Zm-1 7c0 2-2 3-5 3"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            /></svg
+        ></a>
+      </header>
+      <div class="scene-stage">
+      <canvas
+        id="ocean"
+        tabindex="0"
+        role="img"
+        aria-label="Interactive underwater 404 scene. Drag the silver digits or the globe to make waves. Use the arrow keys or Enter to stir the water."
+      ></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      </div>
+      <section class="message" aria-labelledby="page-heading">
+        <div class="eyebrow">404 · PAGE NOT FOUND</div>
+        <h1 id="page-heading">This page<br /><span>went under.</span></h1>
+        <p>
+          We couldn’t find the page you’re looking for.<br />Let’s get you back
+          to the surface.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://loyalprimusmarkets.com/"
+            >Back to home</a
+          >
+          <a
+            class="button secondary"
+            href="https://loyalprimusmarkets.com/faq/"
+            >Visit the help centre</a
+          >
+        </div>
+      </section>
+
+      <footer class="scene-footer">
+        <div class="interaction-hint">
+          Drag the digits or globe to make a wave.
+        </div>
+        <div class="scene-controls">
+          <button
+            class="icon-button"
+            id="pause"
+            type="button"
+            aria-label="Pause animation"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path data-pause-icon d="M4 3h3v10H4zM9 3h3v10H9z" />
+            </svg>
+          </button>
+          <button
+            class="sound-button"
+            id="sound"
+            type="button"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 6h2l3-2.5v9L4.5 10h-2z" fill="currentColor" />
+              <path
+                data-sound-icon
+                d="M10.5 6l3.5 4M14 6l-3.5 4"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              /></svg
+            ><span data-sound-label>Sound off</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
