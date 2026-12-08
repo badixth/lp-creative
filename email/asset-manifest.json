@@ -1,7 +1,7 @@
 {
-  "version": "v28",
+  "version": "v29",
   "native_rerenders": 1,
-  "revision": "v28: compact Blender-framed header; slogan \"Trade Better, Build Brighter Future.\"; cards read \"Leverage up to 1:2000\" and \"Spread from 0 pips\"",
+  "revision": "Christmas edition with moonlit sky from the hero behind all three promotional cards.",
   "assets": [
     {
       "file": "assets/capacity-platform.png",
@@ -21,7 +21,7 @@
       ],
       "bytes": 35502,
       "sha256": "1e328e4c7f392ad0907b50922ad7b4e3a61d578c7fc69387dd02a85cae3f0c28",
-      "used_in_email": true
+      "used_in_email": false
     },
     {
       "file": "assets/feature-left.jpg",
@@ -31,7 +31,7 @@
       ],
       "bytes": 58360,
       "sha256": "5d3b00500ec69602d16da8c21f0e7f7855f4207b0bc8b863857f46ffe960dd6f",
-      "used_in_email": true
+      "used_in_email": false
     },
     {
       "file": "assets/feature-top-right.jpg",
@@ -41,7 +41,7 @@
       ],
       "bytes": 35501,
       "sha256": "b1db977fbca9ce4a74f6501cc0974b90c92cc615ea82751130fc18d64e8fe692",
-      "used_in_email": true
+      "used_in_email": false
     },
     {
       "file": "assets/hero-background.png",
@@ -81,7 +81,7 @@
       ],
       "bytes": 85287,
       "sha256": "7756d9de9a482ffaf4dbb168b57e9005cb0b887e1909d73b433d487513f0f785",
-      "used_in_email": true
+      "used_in_email": false
     },
     {
       "file": "assets/hero-content.jpg",
@@ -122,6 +122,96 @@
       "bytes": 2949946,
       "sha256": "9d9bb1e159c620c06aa84ff11fb4c25bb4acb682bd0cb95f1b95d5c3266abe68",
       "used_in_email": false
+    },
+    {
+      "file": "assets/christmas-hero.jpg",
+      "dimensions": [
+        1200,
+        1160
+      ],
+      "bytes": 190779,
+      "sha256": "95f10da346cc6c5ee3d7ff722b1a66893c325e2e92a71a53118707092a2ae8e5",
+      "used_in_email": true
+    },
+    {
+      "file": "assets/christmas-letter.jpg",
+      "dimensions": [
+        1200,
+        580
+      ],
+      "bytes": 8647,
+      "sha256": "d551070c32812056c959be315fb027e659e9b37148869e951fe021b634082556",
+      "used_in_email": false
+    },
+    {
+      "file": "assets/christmas-closing.jpg",
+      "dimensions": [
+        1200,
+        560
+      ],
+      "bytes": 35881,
+      "sha256": "3a10c1d3b6513f3fd8693b413df93e8c39f173acd2614bc96726d7b78836513e",
+      "used_in_email": false
+    },
+    {
+      "file": "assets/christmas-fade.jpg",
+      "dimensions": [
+        1200,
+        84
+      ],
+      "bytes": 3184,
+      "sha256": "3b35919d6741f1dce83a2e33f32b01d1ed6d6ff63f9aea307bf4ac6859c32bb1",
+      "used_in_email": false
+    },
+    {
+      "file": "assets/christmas-feature-bottom-right.jpg",
+      "dimensions": [
+        600,
+        392
+      ],
+      "bytes": 48388,
+      "sha256": "eecaac7cf2b383cf9a0b97c9516248dc77b1cb4a5673e98d048b296b2f7c33c3",
+      "used_in_email": true
+    },
+    {
+      "file": "assets/christmas-feature-left.jpg",
+      "dimensions": [
+        600,
+        784
+      ],
+      "bytes": 100307,
+      "sha256": "78287ba427450be8ce1837290e77b22427ed43d8cfbac1957d0020743de162c6",
+      "used_in_email": true
+    },
+    {
+      "file": "assets/christmas-feature-top-right.jpg",
+      "dimensions": [
+        600,
+        392
+      ],
+      "bytes": 45360,
+      "sha256": "287ff0618543b44f58ec361d9424d5c8cd2a4ab58896d639e3397ba83d30b58a",
+      "used_in_email": true
+    },
+    {
+      "file": "assets/christmas-letter-full.jpg",
+      "dimensions": [
+        1200,
+        1200
+      ],
+      "bytes": 61607,
+      "sha256": "d2cd6b9146b8f2b64eb282af3b2bfdb6fcfcc1484e37ca7efeedf15ea0f180ae",
+      "used_in_email": true
+    },
+    {
+      "file": "assets/christmas-letter-mobile.jpg",
+      "dimensions": [
+        1200,
+        2000
+      ],
+      "bytes": 75299,
+      "sha256": "e8cb788bebd053379c8180d59699632d3d86e8054585d885b98a401eefe314f3",
+      "used_in_email": true
     }
   ]
 }

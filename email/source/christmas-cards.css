@@ -1,0 +1,40 @@
+/* The same winter sky lights all three glass displays. The backdrop continues into the footer. */
+.art {
+  background: linear-gradient(to bottom, transparent 88%, black), url("../assets/christmas-fade.jpg") center / 100% 100%;
+}
+.card {
+  background: radial-gradient(ellipse at 83% 63%, #29435c, transparent 68%), linear-gradient(150deg, #101f37, #07182c 48%, #020a15);
+  box-shadow: inset 0 0 0 .09cqw rgb(174 206 229 / 24%);
+}
+.card::before {
+  inset: .08cqw;
+  border-radius: inherit;
+  opacity: 1;
+  background-image: url("../assets/christmas-hero.jpg");
+  background-size: 290% auto;
+  background-position: 76% top;
+  background-repeat: no-repeat;
+  height: 44%;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+}
+.card::after {
+  inset: 0;
+  opacity: 1;
+  background: linear-gradient(105deg, rgb(3 12 27 / 72%), transparent 75%);
+  mask-image: none;
+}
+.capacity::before, .spreads::before {
+  height: 64%;
+  background-size: 380% auto;
+  background-position: 91% 17%;
+  opacity: .72;
+}
+.spreads::before {
+  background-position: 78% 17%;
+}
+.asset {
+  filter: saturate(.78);
+}
+.reward-copy p {
+  color: #e0eaf4;
+}
