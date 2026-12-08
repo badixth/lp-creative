@@ -1,37 +1,31 @@
 from pathlib import Path
 import json
-O=Path(__file__).resolve().parents[1];P=O.parent
-COPY={
- 'subject':'A personal note from your Loyal Primus team',
- 'preheader':'Thank you for being part of Loyal Primus. A few words from our team to you.',
- 'greeting':'Hi {{first_name}},',
- 'paragraphs':[
-  'Thank you for making Loyal Primus part of your trading journey. We wanted to take a moment to tell you how much we appreciate the trust you place in us.',
-  'Every client approaches the markets differently. Whether you’re reviewing your account, exploring its features or looking for an answer, we want the information you receive from us to be clear and useful.',
-  'If there’s something you’d like to discuss, we’re here to help. Visit your client area for your account information, or get in touch with our team. We’d be glad to hear from you.'
- ],
- 'signoff':'Warm regards,','sender':'Your Loyal Primus team','cta':'Visit your client area',
- 'cta_url':'https://client.loyalprimusmarkets.com/','status':'Sample personal-message copy for layout review; replace with the real client message.'
-}
-if (O/'copy.json').exists():COPY=json.loads((O/'copy.json').read_text())
-else:(O/'copy.json').write_text(json.dumps(COPY,indent=2,ensure_ascii=False))
-(O/'email.txt').write_text(COPY['greeting']+'\n\n'+'\n\n'.join(COPY['paragraphs'])+'\n\n'+COPY['signoff']+'\n'+COPY['sender']+'\n\n'+COPY['cta']+': '+COPY['cta_url']+'\n\nSupport: https://loyalprimusmarkets.com/contact-us/\n\nLeveraged trading involves risk and can result in significant losses.\nUnsubscribe: {{unsubscribe_url}}\n{{sender_postal_address}}\n')
+from html import escape
+
+O = Path(__file__).resolve().parents[1]
+COPY = json.loads((O / 'copy.json').read_text())
+body = [COPY['headline'], *COPY['paragraphs'], COPY['closing'], COPY['signoff'] + '\n' + COPY['sender'],
+        COPY['cta'] + ': ' + COPY['cta_url']]
+footer = "Leveraged trading involves risk and can result in significant losses.\nUnsubscribe: {{unsubscribe_url}}\n{{sender_postal_address}}\n"
+(O / 'email.txt').write_text('\n\n'.join([*body, footer]))
 styles='''body{margin:0!important;padding:0!important;width:100%!important;background:#080b10;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0}td{padding:0;font-family:Arial,Helvetica,sans-serif}img{display:block;border:0;outline:0}h1,h2,p{margin:0}a{color:inherit}a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}@media screen and (max-width:520px){.feature-section{padding:0!important}.feature-gap{width:10px!important}.reward-title{padding:17px 13px 0!important}.reward-title h3{font-size:19px!important;line-height:23px!important}.reward-art{padding:25px 0 0!important}.small-panel{height:137px!important}.small-copy{display:block!important;width:auto!important;padding:12px 12px 0!important}.small-title{font-size:13px!important;line-height:17px!important;letter-spacing:-.2px!important}.small-title span{display:inline!important}.small-arrow{display:none!important}.small-art{display:block!important;width:100%!important}.small-art img{width:104px!important;max-width:104px!important}.stack-gap{height:10px!important;line-height:10px!important}.shell{width:100%!important}.outer{padding:0!important}.mast{padding:27px 27px 0!important}.mast-logo{width:155px!important}.mast-note{font-size:8px!important;letter-spacing:1.1px!important}.hero-type{padding:37px 20px 28px!important}.hero-first{font-size:46px!important;line-height:52px!important;letter-spacing:-1.6px!important}.hero-second{font-size:30px!important;line-height:38px!important;letter-spacing:-.7px!important}.hero-caption{font-size:11px!important;padding-top:18px!important}.reading{padding:20px 28px 26px!important;background-image:url('assets/christmas-letter-mobile.jpg')!important}.letter-lead{font-size:27px!important;line-height:34px!important}.letter-copy{font-size:15px!important;line-height:25px!important}.closing{padding:33px 28px 5px!important}.closing-title{font-size:27px!important;line-height:34px!important;letter-spacing:-.8px!important}.signature-label{font-size:9px!important}.footer{padding:35px 28px 30px!important}.footer-logo{width:205px!important}.legal{font-size:10px!important;line-height:16px!important}.preheader-view{padding:12px 20px!important}.reply-link{padding-top:13px!important;display:block!important}}'''
-paras=''.join(f'<p class="letter-copy" style="margin:0 0 21px;font-size:16px;line-height:27px;color:#FFFFFF;">{p}</p>' for p in COPY['paragraphs'])
-html=f'''<!doctype html><html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>Loyal Primus · A personal note</title><!--[if mso]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]--><style>{styles}</style></head><body>
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;mso-hide:all;">{COPY['preheader']}&#847;&zwnj;&#847;&zwnj;</div>
+paras=''.join(f'<p class="letter-copy" style="margin:0 0 21px;font-size:16px;line-height:27px;color:#FFFFFF;">{escape(p)}</p>' for p in COPY['paragraphs'])
+html=f'''<!doctype html><html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>Loyal Primus · {escape(COPY['subject'])}</title><!--[if mso]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]--><style>{styles}</style></head><body>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;mso-hide:all;">{escape(COPY['preheader'])}&#847;&zwnj;&#847;&zwnj;</div>
 <table role="presentation" width="100%"><tr><td class="outer" align="center" style="padding:24px 0;">
 <!--[if mso]><table role="presentation" width="600"><tr><td><![endif]-->
 <table role="presentation" class="shell" width="600" style="width:600px;max-width:600px;" bgcolor="#000102">
 <tr><td class="preheader-view" align="center" style="padding:0 20px 16px;background:#080b10;font-size:9px;line-height:13px;color:#FFFFFF;"><a href="{{{{view_in_browser_url}}}}" style="text-decoration:underline;">View this letter in your browser</a></td></tr>
 <tr><td bgcolor="#031021" style="font-size:0;line-height:0;"><h1 style="margin:0;color:#ffffff;font:600 24px/1.25 Arial,sans-serif;"><img src="assets/christmas-hero.jpg" alt="Loyal Primus · Trade &amp; Win. There’s still time for more Christmas excitement." width="600" style="width:100%;height:auto;display:block;"></h1></td></tr>
 <tr><td class="reading" bgcolor="#020d24" background="assets/christmas-letter-full.jpg" style="padding:22px 48px 32px;background-image:url('assets/christmas-letter-full.jpg');background-position:center;background-size:100% 100%;background-repeat:no-repeat;">
-<h2 class="letter-lead" style="margin:0 0 27px;font-family:Arial,Helvetica,sans-serif;font-size:30px;line-height:37px;letter-spacing:-1px;font-weight:bold;color:#FFFFFF;">A personal thank you.</h2>
-<p class="letter-copy" style="margin:0 0 21px;font-size:16px;line-height:27px;color:#FFFFFF;">{COPY['greeting']}</p>
+<h2 class="letter-lead" style="margin:0 0 27px;font-family:Arial,Helvetica,sans-serif;font-size:30px;line-height:37px;letter-spacing:-1px;font-weight:bold;color:#FFFFFF;">{escape(COPY['headline'])}</h2>
 {paras}
-<p style="padding-top:3px;font-size:14px;line-height:23px;color:#FFFFFF;">{COPY['signoff']}<br><strong style="font-weight:normal;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:29px;font-style:normal;color:#FFFFFF;">{COPY['sender']}</strong></p>
-<table role="presentation" style="margin-top:28px;"><tr><td bgcolor="#087DCE" style="border:0;border-radius:24px;background:#087DCE;"><a href="{COPY['cta_url']}" target="_blank" style="display:inline-block;padding:14px 25px;font-size:13px;line-height:18px;color:#FFFFFF;text-decoration:none;font-weight:bold;border-radius:24px;mso-padding-alt:0;"><!--[if mso]><i style="letter-spacing:25px;mso-font-width:-100%;mso-text-raise:20pt;">&nbsp;</i><![endif]-->{COPY['cta']}<!--[if mso]><i style="letter-spacing:25px;mso-font-width:-100%;">&nbsp;</i><![endif]--></a></td></tr></table>
-<p style="margin-top:17px;font-size:11px;line-height:18px;color:#FFFFFF;">Need a hand? <a href="https://loyalprimusmarkets.com/contact-us/" style="color:#FFFFFF;text-decoration:underline;">Talk to our team</a>.</p>
+<p style="margin:5px 16% 0 0;font-size:18px;line-height:25px;font-weight:bold;color:#FFFFFF;">{escape(COPY['closing'])}</p>
+<p style="margin:28px 0 0;font-size:15px;line-height:24px;color:#FFFFFF;">{escape(COPY['signoff'])}<br><span style="font-size:17px;">{escape(COPY['sender'])}</span></p>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td style="padding-top:20px;">
+<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" bgcolor="#0875BD" style="border-radius:24px;mso-padding-alt:13px 24px;">
+<a href="{escape(COPY['cta_url'])}" style="display:inline-block;background:#0875BD;border-radius:24px;padding:13px 24px;color:#FFFFFF;font:bold 14px/20px Arial,Helvetica,sans-serif;text-decoration:none;mso-padding-alt:0;">{escape(COPY['cta'])}</a>
+</td></tr></table></td></tr></table>
 </td></tr>
 <tr><td class="feature-section" bgcolor="#020b20" style="padding:0;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="table-layout:fixed;border-collapse:collapse;"><tr>
@@ -60,6 +54,10 @@ section_end=html.index('<tr><td height="3"',section_start)
 preview=html.replace('{{first_name}}','Alex').replace('{{view_in_browser_url}}','email-preview.html').replace('{{preferences_url}}','#delivery-settings').replace('{{unsubscribe_url}}','#delivery-settings').replace('{{sender_postal_address}}','Loyal Primus · Client communications')
 preview=preview.replace('</body>','''<script>function report(){parent.postMessage({type:'email-height',height:document.documentElement.scrollHeight},'*')}addEventListener('load',report);new ResizeObserver(report).observe(document.body);document.querySelectorAll('a[href="#delivery-settings"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();parent.postMessage({type:'delivery-note'},'*')}));</script></body>''')
 (O/'email-preview.html').write_text(preview)
-wrapper=(O/'preview.html').read_text().replace('Full email · layout preview v1','Trade Better · refined v3').replace('position:sticky;top:0','position:relative;top:0').replace('Dark edition · complete gift ribbon','Dark edition · compact header').replace('Design preview with live copy and links. Delivery fields are reserved for your email platform.','Sample personal letter for existing clients. Body copy, greeting and sign-off are editable. Delivery fields are reserved for your email platform.')
-(O/'preview.html').write_text(wrapper)
-print('Christmas email built',len(html.encode()),'bytes')
+# Keep the versioned campaign package in sync with its editable source.
+for name in ('copy.json', 'email.txt', 'email.html', 'email-preview.html', 'section-email.html'):
+    content = (O / name).read_text()
+    if name in ('email.html', 'section-email.html'):
+        content = content.replace('assets/', 'https://lp-creative-preview.vercel.app/email/v2/assets/')
+    (O / 'v2' / name).write_text(content)
+print('Christmas email built', len(html.encode()), 'bytes')

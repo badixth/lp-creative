@@ -1,16 +1,17 @@
 {
-  "subject": "A personal note from your Loyal Primus team",
-  "preheader": "Thank you for being part of Loyal Primus. A few words from our team to you.",
-  "greeting": "Hi {{first_name}},",
+  "subject": "A CHRISTMAS WORTH LOOKING FORWARD TO.",
+  "preheader": "The festive season is here, bringing more reasons to look forward to something special.",
+  "headline": "A CHRISTMAS WORTH LOOKING FORWARD TO.",
   "paragraphs": [
-    "Thank you for making Loyal Primus part of your trading journey. We wanted to take a moment to tell you how much we appreciate the trust you place in us.",
-    "Every client approaches the markets differently. Whether you’re reviewing your account, exploring its features or looking for an answer, we want the information you receive from us to be clear and useful.",
-    "If there’s something you’d like to discuss, we’re here to help. Visit your client area for your account information, or get in touch with our team. We’d be glad to hear from you."
+    "The festive season is here, bringing more reasons to look forward to something special.",
+    "From the latest tech and gaming gear to a motorcycle, the Loyal Primus Trade & Win prize collection has plenty of exciting surprises waiting.",
+    "And there's still time to increase your chances of winning!",
+    "Every full eligible lot earns you a ticket in the Trade & Win draw. The more tickets you collect, the more chances you have to win.",
+    "With the campaign ending on 31 December 2026, make the most of the remaining days and let every eligible trade bring you another chance at something exciting."
   ],
+  "closing": "THE COUNTDOWN IS ON. MAKE EVERY TICKET COUNT.",
   "signoff": "Warm regards,",
   "sender": "Your Loyal Primus team",
-  "cta": "Visit your client area",
-  "cta_url": "https://client.loyalprimusmarkets.com/",
-  "status": "Sample personal-message copy for layout review; replace with the real client message.",
-  "preview_first_name": "Alex (fictional preview name)"
+  "cta": "Contact our team",
+  "cta_url": "https://loyalprimusmarkets.com/contact-us/"
 }
