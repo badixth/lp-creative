@@ -7,3 +7,4 @@ email/source
 email/assets/*.png
 !email/assets/logo.png
 *.blend
+login/assets/*.webm

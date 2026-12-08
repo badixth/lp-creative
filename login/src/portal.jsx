@@ -33,6 +33,9 @@ function Background({theme}) {
   const dark=useRef(null),light=useRef(null),art=useRef(null);
   const initial=useRef(document.documentElement.dataset.theme || 'dark');
   const current=useRef(initial.current),loadedFormat=useRef(null),phase=useRef(0);
+  // Only download a theme's film once that theme is shown: most visitors never switch, so they fetch one video, not two.
+  const [wanted,setWanted]=useState(()=>({[initial.current]:true}));
+  if(!wanted[theme])setWanted(w=>({...w,[theme]:true}));
   const [visible,setVisible]=useState(initial.current);
   const [format,setFormat]=useState(null);
   const [override,setOverride]=useState(null);
@@ -98,7 +101,7 @@ function Background({theme}) {
     return()=>{controller.abort();clearTimeout(settle);target.playbackRate=1;};
   },[theme,format,playing,reduced]);
   const film=(ref,day)=> <video ref={ref} muted loop playsInline preload="auto"
-    src={format?'assets/'+(day?'day-':'')+format+'.mp4?v=studio-day-12s':undefined}
+    src={format && wanted[day?'light':'dark']?'assets/'+(day?'day-':'')+format+'.mp4?v=lean-2':undefined}
     poster={'assets/'+(day?'day-':'')+(format||'login')+'-poster.webp'}/>;
   return <>
     <div className="scene-layer scene-layer--dark" aria-hidden="true"><div className="art" ref={art}>{film(dark,false)}</div></div>
